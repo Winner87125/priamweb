@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriamWeb | Fisch Trading Hub</title>
+    <style>
+        :root {
+            --legendary: #ffaa00; --mythic: #ff00ff; --rare: #00acee;
+            --common: #aaaaaa; --dark: #050505; --card: #111;
+        }
+        
+        body { background: var(--dark); color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding: 80px 20px; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); padding: 15px 0; border-bottom: 1px solid #222; z-index: 100; text-align: center; }
+        .logo { font-weight: 900; font-size: 24px; letter-spacing: 2px; }
+        .logo span { color: var(--rare); }
+
+        /* FILTERS */
+        .filter-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; }
+        .filter-btn { background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 8px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .filter-btn:hover { border-color: var(--rare); }
+
+        /* TRADE GRID */
+        .trade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        
+        .trade-card { background: var(--card); border: 1px solid #222; border-radius: 15px; padding: 20px; transition: 0.3s; }
+        .trade-card:hover { transform: translateY(-5px); border-color: #444; }
+
+        .user-tag { font-size: 12px; color: #666; margin-bottom: 15px; display: block; }
+
+        /* TRADE LAYOUT */
+        .trade-flex { display: flex; align-items: center; justify-content: space-between; background: #080808; padding: 15px; border-radius: 10px; border: 1px solid #1a1a1a; }
+        .item-box { text-align: center; width: 40%; }
+        .item-icon { font-size: 30px; margin-bottom: 5px; }
+        .item-name { font-weight: bold; font-size: 14px; }
+        .trade-arrow { font-size: 24px; color: var(--rare); }
+
+        /* RARITY CLASSES */
+        .legendary { color: var(--legendary); text-shadow: 0 0 10px rgba(255,170,0,0.3); }
+        .mythic { color: var(--mythic); text-shadow: 0 0 10px rgba(255,0,255,0.3); }
+        .rare { color: var(--rare); }
+
+        .offer-btn { width: 100%; background: var(--rare); color: #fff; border: none; padding: 12px; border-radius: 8px; margin-top: 15px; font-weight: 900; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav><div class="logo">FISCH<span>HUB</span></div></nav>
+
+    <div class="filter-bar">
+        <button class="filter-btn">All Trades</button>
+        <button class="filter-btn">Rods</button>
+        <button class="filter-btn">Legendaries</button>
+    </div>
+
+    <div class="trade-grid" id="trade-list">
+        <div class="trade-card">
+            <span class="user-tag">@FishMaster_Priam • 2m ago</span>
+            <div class="trade-flex">
+                <div class="item-box">
+                    <div class="item-icon">🎣</div>
+                    <div class="item-name legendary">Mythical Rod</div>
+                </div>
+                <div class="trade-arrow">⇄</div>
+                <div class="item-box">
+                    <div class="item-icon">🐟</div>
+                    <div class="item-name mythic">Colossal Squid</div>
+                </div>
+            </div>
+            <button class="offer-btn" onclick="openOffer('@FishMaster_Priam')">MAKE OFFER</button>
+        </div>
+
+        <div class="trade-card">
+            <span class="user-tag">@NoobCatcher • 15m ago</span>
+            <div class="trade-flex">
+                <div class="item-box">
+                    <div class="item-icon">💎</div>
+                    <div class="item-name rare">Ancient Gem</div>
+                </div>
+                <div class="trade-arrow">⇄</div>
+                <div class="item-box">
+                    <div class="item-icon">🎣</div>
+                    <div class="item-name">Carbon Rod</div>
+                </div>
+            </div>
+            <button class="offer-btn" onclick="openOffer('@NoobCatcher')">MAKE OFFER</button>
+        </div>
+    </div>
+
+    <script>
+        function openOffer(user) {
+            alert("Redirecting to chat with " + user + "...\n(Note: Connect this to Discord or a Form in the future!)");
+        }
+    </script>
+</body>
+</html>
